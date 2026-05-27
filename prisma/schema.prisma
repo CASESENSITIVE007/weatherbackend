@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model WeatherRecord {
+  id           String   @id @default(cuid())
+  locationName String
+  displayName  String?
+  latitude     Float
+  longitude    Float
+  startDate    DateTime
+  endDate      DateTime
+  weatherData  Json     @default("{}")
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
